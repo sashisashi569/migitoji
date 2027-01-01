@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // 依存ゼロの静的ファイル配信サーバー (自ホスト用)。
 // foliate-js はネイティブ ESM なのでバンドラは不要。
+import { translationHandler } from './translation.mjs'
 import { createServer } from 'node:http'
 import { createReadStream, promises as fs } from 'node:fs'
 import { extname, join, normalize, resolve, sep } from 'node:path'
@@ -55,7 +56,10 @@ const resolvePath = urlPath => {
   return target
 }
 
+const translate = translationHandler(HOST, process.env)
+
 const server = createServer(async (req, res) => {
+  if (translate && req.url === '/api/translation') return translate(req, res)
   if (req.method !== 'GET' && req.method !== 'HEAD')
     return send(res, 405, 'Method Not Allowed', { Allow: 'GET, HEAD' })
 

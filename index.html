@@ -24,6 +24,7 @@
     </div>
     <div id="book-title" role="status"></div>
     <div class="group">
+      <button id="btn-passage" class="text-btn" title="本文を表示・翻訳" aria-haspopup="dialog" disabled>翻訳</button>
       <button id="btn-spread" class="text-btn" title="見開き / 単ページ" aria-pressed="false">見開き</button>
       <button id="btn-writing" class="text-btn" title="縦書き / 横書き" aria-pressed="true">縦書き</button>
       <button id="btn-settings" class="icon-btn" title="表示設定" aria-label="表示設定" aria-expanded="false">
@@ -91,6 +92,27 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
+
+  <dialog id="passage" aria-labelledby="passage-title">
+    <div class="panel-head">
+      <strong id="passage-title">本文の翻訳</strong>
+      <button type="button" class="text-btn">閉じる</button>
+    </div>
+    <p>対応ブラウザでは、下の本文を選択して翻訳できます。</p>
+    <div class="passage-source" dir="auto" tabindex="0" role="region" aria-label="原文"></div>
+    <form hidden>
+      <p>この本文を <strong class="destination"></strong> に送信します。利用料がかかる場合があります。</p>
+      <label>翻訳先
+        <select name="language">
+          <option>日本語</option><option>English</option><option>中文</option>
+          <option>한국어</option><option>Français</option><option>Deutsch</option>
+          <option>Português</option><option>Türkçe</option><option>Español</option>
+        </select>
+      </label>
+      <button type="submit" class="text-btn">送信して翻訳</button>
+    </form>
+    <div class="passage-result" aria-live="polite" dir="auto"></div>
+  </dialog>
 
   <div id="toast" role="alert" aria-live="polite" hidden></div>
 </div>

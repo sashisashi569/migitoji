@@ -1,4 +1,5 @@
 // UI シェルと設定パネルを構築し、Reader と組式を結びつける。
+import { openPassage } from './passage.js'
 import { Reader } from '../reader.js'
 import {
   normalizeSpec, defaultSpec, isVertical, mergeSpec,
@@ -227,6 +228,8 @@ export class App {
 
   // ---------- 公開 ----------
   async open(source) {
+    $('#passage').close()
+    $('#btn-passage').disabled = true
     if (!this.#reader) {
       this.#reader = new Reader(this.els.view)
       this.#reader.addEventListener('relocate', ({ detail }) => this.#onRelocate(detail))
@@ -626,6 +629,8 @@ export class App {
 
   // ---------- クローム / 操作 ----------
   #wireChrome() {
+    $('#btn-passage').addEventListener('click', () => openPassage(this.#reader?.view))
+    $('#passage button').addEventListener('click', () => $('#passage').close())
     $('#btn-open').addEventListener('click', () => this.els.fileInput.click())
     $('#btn-open-2').addEventListener('click', () => this.els.fileInput.click())
     this.els.fileInput.addEventListener('change', () => {
@@ -679,6 +684,7 @@ export class App {
     })
 
     document.addEventListener('keydown', e => {
+      if ($('#passage').open) return
       if (e.key === 'Escape' && !this.els.lightbox.hidden) { this.#hideLightbox(); return }
       if (e.target.closest?.('input, textarea, select')) return
       this.#reader?.handleKey(e)
@@ -837,6 +843,7 @@ export class App {
     this.#setTitle(title, formatContributor(book?.metadata?.author))
     this.#buildTOC(book?.toc ?? [])
     $('#btn-toc').disabled = !(book?.toc?.length)
+    $('#btn-passage').disabled = this.#reader.isFixedLayout
     $('#btn-prev').disabled = false
     $('#btn-next').disabled = false
     this.els.slider.disabled = false
