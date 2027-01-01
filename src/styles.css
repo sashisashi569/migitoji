@@ -412,3 +412,23 @@ input[type="color"] {
 @media (max-width: 380px) {
   #book-title { display: none; }
 }
+
+/* 本文は常に横書き。長い抜粋でも送信先と操作を確認できるようにする。 */
+#passage {
+  width: min(38rem, 94vw);
+  max-height: 88dvh;
+  padding: 0 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+#passage::backdrop { background: rgba(0, 0, 0, .4); }
+#passage .panel-head { position: sticky; top: 0; background: var(--panel); padding-inline: 0; }
+#passage p { font-size: 13px; line-height: 1.6; }
+.passage-source, .passage-result { white-space: pre-wrap; line-height: 1.8; user-select: text; }
+.passage-source { max-height: 32dvh; overflow: auto; background: var(--bg); padding: 12px; }
+.passage-result:not(:empty) { margin-top: 12px; }
+#passage select { width: auto; }
+#passage button[type="submit"] { background: var(--active); margin-top: 6px; }
